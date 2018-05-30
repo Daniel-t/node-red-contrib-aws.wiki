@@ -1,0 +1,10 @@
+This is a utility node (doesn't call an AWS service) for converting JS objects to DynamoDB format and back.
+
+
+
+
+--- Demo 
+
+
+
+[{"id":"5dfbe5c7.a744fc","type":"inject","z":"b7a1929a.854e5","name":"","topic":"","payload":"","payloadType":"date","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":193,"y":246.5,"wires":[["596cfbfb.2e5334"]]},{"id":"d9b7bee8.d1b22","type":"debug","z":"b7a1929a.854e5","name":"","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"false","x":752,"y":536,"wires":[]},{"id":"80fbfc01.09a54","type":"AWS DynamoDB Converter","z":"b7a1929a.854e5","operation":"Unmarshall","wrapNumbers":false,"convertEmptyValues":true,"x":428,"y":475.5,"wires":[["fbb8513a.c15e3","c824be3f.7f4f6"]]},{"id":"596cfbfb.2e5334","type":"function","z":"b7a1929a.854e5","name":"","func":"msg.payload={string:\"hello\",num:100,logic:true,empty:\"\"};\nreturn msg;","outputs":1,"noerr":0,"x":149,"y":461,"wires":[["d218b4d0.2eab18"]]},{"id":"fbb8513a.c15e3","type":"AWS DynamoDB Converter","z":"b7a1929a.854e5","operation":"Marshall","wrapNumbers":false,"convertEmptyValues":true,"x":432,"y":558,"wires":[["d9b7bee8.d1b22","dd02700a.a67d8"]]},{"id":"c824be3f.7f4f6","type":"debug","z":"b7a1929a.854e5","name":"","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"false","x":755,"y":443,"wires":[]},{"id":"dd02700a.a67d8","type":"AWS DynamoDB Converter","z":"b7a1929a.854e5","operation":"Unmarshall","wrapNumbers":false,"convertEmptyValues":true,"x":436,"y":624,"wires":[["5e8b5080.1141b"]]},{"id":"5e8b5080.1141b","type":"debug","z":"b7a1929a.854e5","name":"","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"false","x":721,"y":622,"wires":[]},{"id":"d218b4d0.2eab18","type":"AWS DynamoDB Converter","z":"b7a1929a.854e5","operation":"Marshall","wrapNumbers":false,"convertEmptyValues":false,"x":416,"y":407,"wires":[["e99c174d.999418","80fbfc01.09a54"]]},{"id":"e99c174d.999418","type":"debug","z":"b7a1929a.854e5","name":"","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"false","x":767,"y":382,"wires":[]}]
