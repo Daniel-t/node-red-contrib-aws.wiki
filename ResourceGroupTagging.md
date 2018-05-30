@@ -9,7 +9,7 @@ This example has four outputs, it depends on having tagged resources in your acc
 - Get all resources and their tags
 - Get all tag names
 - Get all tage values for resources with the tag 'Name'
-- Get the first entry return above and get all resources with that tag.
+- Get the first entry returned above and get all resources with that tag.
 
 ![](images/ResourceGroupTagging.PNG)
 
